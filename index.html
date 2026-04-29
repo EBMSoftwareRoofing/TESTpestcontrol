@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Below the Baseboard – April 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root{
+    --navy:#00539B; --blue:#56A0D3; --sky:#3C92CC; --midb:#1964A5;
+    --lb:#88BCE0; --paleb:#AACFE9; --dark1:#002060; --bright:#56A0D3;
+    --ink:#59575B; --fg2:#817F83; --fg3:#A6A5A8;
+    --bg:#FFFFFF; --bgl:#EEF5FA; --bgn:#E5E5E6;
+    --dg:#59575B; --mg:#817F83;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  .print-bar{background:var(--navy);padding:10px 48px;display:flex;align-items:center;justify-content:space-between}
+  .print-bar span{color:var(--paleb);font-family:'Inter',sans-serif;font-size:12px}
+  .print-btn{background:var(--sky);color:#fff;border:none;padding:8px 20px;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.5px}
+  .print-btn:hover{background:var(--blue)}
+
+  body{background:var(--bgl);font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:var(--ink)}
+
+  .sheet{width:816px;margin:0 auto;background:var(--bg);box-shadow:0 2px 16px rgba(0,0,0,.12)}
+
+  .mast{background:var(--navy);padding:14px 40px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#fff;white-space:nowrap}
+  .logo span{color:var(--lb)}
+  .meta{color:var(--fg3);font-size:9px;text-transform:uppercase;letter-spacing:1px;text-align:right;line-height:1.8;white-space:nowrap}
+
+  .hero{background:linear-gradient(135deg,var(--dark1),var(--navy));padding:28px 40px 22px;border-bottom:3px solid var(--sky)}
+  .badge{display:inline-block;background:var(--sky);color:#fff;font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border-radius:2px;margin-bottom:8px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:#fff;line-height:1.15}
+  .hero h1 em{color:var(--lb);font-style:normal}
+  .hero p{color:var(--paleb);font-size:10px;margin-top:6px;letter-spacing:.5px}
+
+  .pb{background:var(--midb);color:#fff;padding:9px 40px;display:flex;align-items:center;gap:10px}
+  .pbn{background:var(--sky);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;color:#fff}
+  .pbt{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;white-space:nowrap}
+  .pbs{color:var(--paleb);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-left:auto;white-space:nowrap}
+
+  .rule{height:2px;background:linear-gradient(90deg,var(--sky),transparent);border:none;margin:6px 0 16px}
+  .slabel{font-size:8px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+  h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;line-height:1.2}
+  h3{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--midb);margin:14px 0 6px}
+  p{margin-bottom:10px;color:var(--dg);font-size:12.5px;line-height:1.55}
+
+  .p1{display:grid;grid-template-columns:220px 1fr 210px}
+
+  .col-riddle{background:var(--navy);padding:22px 20px}
+  .col-riddle .slabel{color:var(--lb)}
+  .col-riddle h2{color:#fff;font-size:16px;margin-bottom:8px}
+  .riddle-inner{background:rgba(255,255,255,.07);border-left:3px solid var(--sky);padding:14px;margin-bottom:14px}
+  .riddle-inner p{color:#dde;font-size:11.5px;line-height:1.6;margin-bottom:0}
+  .riddle-inner strong{color:var(--lb)}
+  .riddle-hint{color:var(--fg3);font-size:10px;font-style:italic}
+  .riddle-why{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+  .riddle-why .slabel{margin-bottom:6px}
+  .riddle-why p{color:#aac;font-size:11px;margin-bottom:0}
+
+  .col-hf{background:var(--dark1);padding:22px 20px}
+  .col-hf .slabel{color:var(--sky)}
+  .col-hf h2{color:#fff;font-size:16px;margin-bottom:4px}
+  .col-hf .sub{color:var(--paleb);font-size:10px;margin-bottom:14px}
+  .hl{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 0;display:grid;grid-template-columns:26px 1fr;gap:4px}
+  .hl:last-child{border-bottom:none;padding-bottom:0}
+  .hln{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#FFFFFF;line-height:1;padding-top:2px}
+  .htag{display:inline-block;font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:1px 5px;border-radius:2px;margin-bottom:3px}
+  .tma{background:rgba(0,153,255,.2);color:var(--paleb)}
+  .tsc{background:rgba(102,178,255,.15);color:#99d6ff}
+  .treg{background:rgba(0,115,230,.2);color:#aad4ff}
+  .tpe{background:rgba(0,80,117,.4);color:var(--lb)}
+  .hlh{font-weight:600;color:#fff;font-size:11.5px;margin-bottom:2px;line-height:1.3}
+  .hla{font-size:10.5px;color:#aab;line-height:1.4;margin-bottom:2px}
+  .hlsw{font-size:10px;color:var(--sky);font-weight:600}
+
+  .col-hist{background:var(--bgl);padding:22px 20px;border-left:2px solid var(--sky)}
+  .col-hist .slabel{color:var(--blue)}
+  .col-hist h2{color:var(--navy);font-size:16px;margin-bottom:4px}
+  .col-hist .sub{color:var(--fg2);font-size:10px;margin-bottom:14px}
+  .hcard{background:var(--bg);border-top:3px solid var(--blue);border-radius:0 0 4px 4px;padding:12px 14px;margin-bottom:12px}
+  .hcard:last-child{margin-bottom:0}
+  .hcard h4{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.3}
+  .hcard p{font-size:11px;color:var(--dg);margin-bottom:6px;line-height:1.45}
+  .hcard p:last-child{margin-bottom:0}
+  .pill{display:block;background:var(--bgl);border-left:3px solid var(--sky);padding:5px 8px;font-size:10px;color:var(--navy);font-style:italic;line-height:1.4;margin-top:6px}
+
+  .p2{padding:22px 40px 28px}
+
+  .sg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .sc{background:var(--bg);border:1px solid var(--bgn);border-radius:6px;padding:14px;border-top:3px solid var(--blue)}
+  .sc h4{font-weight:700;color:var(--navy);margin-bottom:4px;font-size:11.5px}
+  .sc p{font-size:11px;color:var(--dg);margin-bottom:0;line-height:1.45}
+
+  .metric-hero{background:linear-gradient(135deg,var(--navy),var(--midb));border-radius:8px;padding:22px 26px;margin:18px 0;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+  .m-left{}
+  .m-unit{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lb);margin-bottom:4px}
+  .m-num{font-family:'Playfair Display',serif;font-size:58px;font-weight:900;color:var(--sky);line-height:1}
+  .m-name{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:700;margin:4px 0 8px}
+  .m-desc{color:var(--paleb);font-size:11px;line-height:1.5;margin-bottom:0}
+  .bench-section{margin-top:16px}
+  .bench-label-row{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lb);margin-bottom:8px}
+  .bench-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .bench-lbl{font-size:10px;color:var(--paleb);width:110px;flex-shrink:0;line-height:1.3}
+  .bench-bg{flex:1;background:rgba(255,255,255,.12);border-radius:3px;height:7px}
+  .bench-fill{height:7px;border-radius:3px}
+  .bench-val{font-size:10px;font-weight:700;color:#fff;width:36px;text-align:right;flex-shrink:0}
+  .m-right p{color:var(--paleb);font-size:11.5px;line-height:1.55;margin-bottom:8px}
+  .m-right p:last-child{margin-bottom:0}
+  .m-right strong{color:#fff}
+
+  .callout{background:var(--navy);border-radius:8px;padding:20px 24px;margin:18px 0}
+  .callout h3{color:var(--sky);margin-top:0;margin-bottom:8px;font-size:15px}
+  .callout p{color:var(--paleb);font-size:12px;margin-bottom:7px;line-height:1.6}
+  .callout p:last-child{margin-bottom:0}
+  .callout strong{color:#fff}
+  .callout em{color:var(--lb)}
+
+  .answer{background:var(--bgl);border:2px dashed var(--blue);border-radius:6px;padding:16px 20px;margin:18px 0 0}
+  .answer .alabel{color:var(--blue);font-size:8px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px}
+  .answer p{font-size:12px;color:var(--dg);margin-bottom:0}
+  .answer strong{color:var(--navy)}
+
+  .foot{background:var(--navy);padding:18px 40px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .ft{font-family:'Playfair Display',serif;color:var(--lb);font-size:15px;font-weight:700}
+  .fs{color:var(--paleb);font-size:9px;margin-top:2px;line-height:1.7}
+  .fd{color:var(--fg3);font-size:9px;max-width:380px;line-height:1.5}
+
+  @media print{
+    .print-bar{display:none!important}
+    body{background:#fff;margin:0;padding:0}
+    .sheet{width:100%;box-shadow:none;margin:0}
+    .p1{page-break-inside:avoid}
+    .p2{page-break-before:always}
+    @page{margin:.4in .4in .4in .4in;size:letter portrait}
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <span>Below the Baseboard · April 2026 · Pest Control Executive Intelligence</span>
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="sheet">
+
+  <!-- MASTHEAD -->
+  <div class="mast">
+    <div class="logo">Below the <span>Baseboard</span></div>
+    <div class="meta">Vol. 1 · Issue 2 · April 2026 &nbsp;|&nbsp; Covering April 2026 Activity<br>Intelligence for Pest Control Executives &amp; PE Investors</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">April 2026 Edition</div>
+    <h1>Recurring <em>Routes</em> &amp; Rising <em>Multiples</em></h1>
+    <p>M&amp;A · Market Intelligence · Historical Perspective · The Edge · Key Metrics</p>
+  </div>
+
+  <!-- PAGE 1 BAR -->
+  <div class="pb">
+    <div class="pbn">1</div>
+    <div class="pbt">The Hook, Market Overview &amp; Legacy</div>
+  </div>
+
+  <!-- PAGE 1 GRID -->
+  <div class="p1">
+
+    <!-- RIDDLE -->
+    <div class="col-riddle">
+      <div class="slabel">The Treatment Zone</div>
+      <h2>Riddle of the Month</h2>
+      <hr style="height:2px;background:linear-gradient(90deg,var(--sky),transparent);border:none;margin:6px 0 14px">
+      <div class="riddle-inner">
+        <p><strong>I'm what every technician sets before the season and what every sponsor wants before the close. In the field, I define how far the chemical reaches and how long the protection holds. In the boardroom, I define how far the capital deploys and how long the return compounds. Too narrow and you miss the infestation; too wide and you dilute the thesis. What am I?</strong></p>
+      </div>
+      <p class="riddle-hint">↓ Answer revealed at the end of this issue.</p>
+    </div>
+
+    <!-- HIGH FIVE -->
+    <div class="col-hf">
+      <div class="slabel">April 2026 Market Snapshot</div>
+      <h2>The Monthly High-Five</h2>
+      <p class="sub">The moves that matter from April 2026.</p>
+
+      <div class="hl">
+        <div class="hln">1</div>
+        <div>
+          <span class="htag tma">M&amp;A</span>
+          <div class="hlh">Rollins Acquires Romex Pest Control — Top-40 Operator, Four-State Footprint</div>
+          <div class="hla">On April 2, Rollins announced the acquisition of Romex Pest Control, headquartered in Pleasant Grove, UT, employing over 200 teammates. A PCT 100 top-40 company founded in 2016, Romex built its business on data-driven decisions, eco-friendly operations, and door-to-door customer acquisition across four states. Rollins CEO Jerry Gahlhoff cited the deal as expanding entry points into new geographic markets with a "robust pipeline" of remaining targets in a highly fragmented industry.</div>
+          <div class="hlsw">⚡ So What: Rollins is deploying its acquisition engine at full speed entering peak season. Smaller operators in the Intermountain West just lost a key regional benchmark — and a potential exit comp.</div>
+        </div>
+      </div>
+
+      <div class="hl">
+        <div class="hln">2</div>
+        <div>
+          <span class="htag tma">M&amp;A</span>
+          <div class="hlh">Cetane Advises The Pest Rangers on JMM Company Division Acquisition</div>
+          <div class="hla">On April 8, Cetane Associates announced that Pennsylvania-based The Pest Rangers acquired the pest control division of JMM Company (Bucks County, PA), a firm established in 2005 that had expanded from plant care into pest control and lawn care. The deal exemplifies the ongoing route-density and geographic-adjacency strategy driving mid-market bolt-on activity — filling service territory gaps rather than entering new states.</div>
+          <div class="hlsw">⚡ So What: PE-backed platforms acquiring division-level assets (not entire companies) is emerging as Q2's dominant deal structure. Sellers get liquidity; buyers get routes without the legacy overhead.</div>
+        </div>
+      </div>
+
+      <div class="hl">
+        <div class="hln">3</div>
+        <div>
+          <span class="htag treg">Regulatory</span>
+          <div class="hlh">EPA Pesticide Applicator Recertification Wave Hits Spring 2026 — State Deadlines Active Now</div>
+          <div class="hla">Updated EPA Certification and Training Rules are creating a spring 2026 recertification crunch: Michigan operators face in-person Core Review sessions in April and May; Minnesota introduced proctored online exams via Honorlock; Tennessee's CEU deadline is June 30, 2026; North Carolina requires a mandatory one-hour training video or all exams must be retaken. The rules impose tighter supervision requirements for noncertified applicators and enhanced recordkeeping for pesticide dealers — directly affecting staffing flexibility for route-dense platforms.</div>
+          <div class="hlsw">⚡ So What: Any acquisition target with lapsed or overdue certifications carries undisclosed labor and compliance risk. Add applicator license audits to your diligence checklist now.</div>
+        </div>
+      </div>
+
+      <div class="hl">
+        <div class="hln">4</div>
+        <div>
+          <span class="htag tpe">PE Activity</span>
+          <div class="hlh">PE Add-On Velocity Holds Strong — Certus, Rockit, PestCo Continue Multi-Deal Pace</div>
+          <div class="hla">Per Capstone Partners' sector update, 2024's add-on transactions accelerated 29.4% YOY, led by Imperial Capital-backed Certus Pest (7 deals), Halle Capital-backed Rockit Pest (6 deals), and Thompson Street-backed PestCo (6 deals). That pace has carried into Q1–Q2 2026. The global pest control market, valued at $24.4B in 2024, is projected to reach $49.7B by 2034 at a 6.5% CAGR, according to Future Market Insights — sustaining the investment thesis for platforms still in build-out mode.</div>
+          <div class="hlsw">⚡ So What: With platform acquisitions stagnant (quality targets are scarce), add-ons are the growth engine. Route adjacency and recurring-revenue mix are now the primary screening criteria.</div>
+        </div>
+      </div>
+
+      <div class="hl">
+        <div class="hln">5</div>
+        <div>
+          <span class="htag tsc">Supply Chain</span>
+          <div class="hlh">Tariffs on Chinese Ag Chemicals Squeeze Pest Control Input Costs — No Relief in Sight</div>
+          <div class="hla">Trump-era tariffs on Chinese imports — which include active ingredients (AIs) such as pyrethroids, neonicotinoids, and fumigants — continue to compound in 2026. China supplies the majority of many key AIs used in structural pest control, with limited U.S. domestic production alternatives. Operators reliant on imported bait stations, PPE, and electronic monitoring hardware face additional duty exposure. State-level regulatory costs are compounding the picture: California's Mill Assessment on pesticides increased in 2025–2026 under AB 2113, passed directly to operators.</div>
+          <div class="hlsw">⚡ So What: Chemical cost structure is no longer a pass-through assumption. Operators without fixed-price supplier agreements are entering peak season with exposed margins and no hedging mechanism.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="col-hist">
+      <div class="slabel">Retrospective</div>
+      <h2>Lessons from the Ladder</h2>
+      <p class="sub">History this industry learned from — or repeats.</p>
+
+      <div class="hcard">
+        <h4>Rentokil–Terminix: The $7.6B Cautionary Tale (2021–2024)</h4>
+        <p>When Rentokil acquired Terminix in December 2021 for $7.6B (19.9x EV/EBITDA), it created a global pest control giant — on paper. What followed was a multi-year integration crisis: poor termite seasons, cultural mismatches between Terminix and Rentokil branches, a two-to-three-month delay to expected synergies, and customer attrition that made the underlying business look smaller than the thesis assumed.</p>
+        <p>Shareholders eventually demanded scrutiny and corrective action. The lesson isn't that scale is wrong — it's that culture and systems integration must precede revenue integration. Operators acquired at high multiples without a unified platform erode faster than the models predict.</p>
+        <div class="pill">🎓 Paying 20x for revenue you can't retain is the sector's most expensive lesson. Know the culture before you know the multiple.</div>
+      </div>
+
+      <div class="hcard" style="border-top-color:var(--sky);margin-top:10px">
+        <h4 style="color:var(--midb)">The First Roll-Up Wave & Zika (2016): Demand Spikes Are Not Theses</h4>
+        <p><strong>1990s Roll-Ups:</strong> Early institutional buyers imposed uniform labor models on hyper-local pest markets, centralized procurement before systems could support it, and paid premium multiples for revenue they couldn't retain. Operator exodus after earnout was the rule, not the exception — a generation of PE skeptics was born.</p>
+        <p><strong>Zika (2016):</strong> The Zika outbreak drove a surge in mosquito control demand that looked like structural growth but was event-driven. PE investors who acquired mosquito-focused operators at peak-cycle multiples in 2016–17 discovered a reversion to mean demand by 2018. The recurring-revenue model matters precisely because it filters out these spikes.</p>
+        <div class="pill">🎓 Event EBITDA ≠ recurring EBITDA. Always normalize for outbreak, infestation-spike, and outbreak-adjacent demand before modeling forward.</div>
+      </div>
+    </div>
+
+  </div><!-- end p1 grid -->
+
+  <!-- PAGE 2 BAR -->
+  <div class="pb">
+    <div class="pbn">2</div>
+    <div class="pbt">The Edge</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="p2">
+
+    <div class="slabel">April Tech Spotlight</div>
+    <h2>Things To Watch: Solea AI</h2>
+    <p style="font-size:12px;color:var(--mg);margin-bottom:4px">Each month we spotlight one tool, platform, or technology worth understanding — whether you're an operator, a PE investor evaluating platforms, or both.</p>
+    <hr class="rule">
+
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start">
+      <div>
+        <p>If you've spent time in pest control operations, you know the office bottleneck: a dispatcher buried in inbound calls during peak season, missed calls converting to missed revenue, technicians assigned to jobs that don't match their certifications, and routes rebuilt by hand every time a tech calls out sick. Solea AI was built to automate exactly that stack. Founded in 2024 and now one of the most widely discussed AI-native platforms in the sector, <strong style="color:var(--navy)">Solea AI</strong> is an operating platform architected entirely around four autonomous agents: an AI CSR (answers calls, texts, and chats 24/7), an AI Scheduler (builds and optimizes daily routes), an AI Coach (scores technician and CSR performance), and an AI Sales Rep (automates follow-up, upsells, and cancellation saves). Unlike legacy platforms with AI features bolted on after the fact, the Solea system is designed so that all four agents share a unified data layer — the call handler informs the scheduler, the scheduler informs the follow-up sequence, and the coach scores all of it.</p>
+        <p>What makes April 2026 notable for Solea is the maturation of its Auto-Scheduling feature, formally spotlighted in the pest management trade press, which analyzes upcoming jobs, technician availability, certifications (WDO, K9, licensed applicator), and historical service data to assign the best-fit technician and build optimized routes — then automatically readjusts in real time when cancellations, reschedules, or callouts occur. Jeff King, President of Pest Rangers in Eastern Pennsylvania, described the AI on Solea's podcast in March 2026 as acting as a "24/7 front desk" that doesn't just take messages — it is trained on pricing, routes, and service protocols and can close the sale and put a technician on the calendar while the office team is off the clock. The math on missed calls during peak season is unforgiving: a 15-truck company missing 25% of inbound calls at a $250 average ticket and 60% close rate loses an estimated $281,000 in annual revenue — before accounting for lifetime value of unconverted recurring contracts.</p>
+        <p style="margin-bottom:0">The broader industry shift Solea represents is significant for PE platforms: the integration burden is moving from the operator to the software vendor. Rather than assembling a stack of separate call-answering, CRM, scheduling, and follow-up tools, Solea consolidates these into one AI-native layer that pushes appointment details directly into FieldRoutes, PestPac, or the operator's existing system — without manual handoff or double-entry. PE-backed operators who deploy this infrastructure before their next bolt-on will find that the acquired routes integrate faster and the combined platform's office overhead scales without proportional headcount growth.</p>
+      </div>
+
+      <div>
+        <div style="background:var(--navy);border-radius:8px;padding:18px">
+          <div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lb);margin-bottom:12px">At a Glance</div>
+
+          <div style="border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;margin-bottom:10px">
+            <div style="font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Platform</div>
+            <div style="font-size:12px;font-weight:600;color:#fff">Solea AI</div>
+          </div>
+          <div style="border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;margin-bottom:10px">
+            <div style="font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Category</div>
+            <div style="font-size:12px;color:var(--paleb)">AI-Native Pest Control Operating Platform</div>
+          </div>
+          <div style="border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;margin-bottom:10px">
+            <div style="font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Key Capability</div>
+            <div style="font-size:12px;color:var(--paleb)">Four unified AI agents (CSR, Scheduler, Coach, Sales Rep) sharing one data layer — no manual handoff between call, booking, and dispatch</div>
+          </div>
+          <div style="border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;margin-bottom:10px">
+            <div style="font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">What's New in April</div>
+            <div style="font-size:12px;color:var(--paleb)">Auto-Scheduling feature matured and trade-press validated; real-time rescheduling on cancellations/callouts; operator testimonials documenting closed-loop revenue impact</div>
+          </div>
+          <div style="border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;margin-bottom:10px">
+            <div style="font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Best For</div>
+            <div style="font-size:12px;color:var(--paleb)">PE platforms standardizing office operations across bolt-on acquisitions; operators where dispatcher bottlenecks cap technician capacity</div>
+          </div>
+          <div>
+            <div style="font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Watch-Out</div>
+            <div style="font-size:12px;color:var(--paleb)">Solea is an AI-native layer on top of your existing FSM (FieldRoutes, PestPac, ServiceTitan). It does not replace your operational platform — it automates what sits in front of it.</div>
+          </div>
+        </div>
+        <div style="background:var(--bgl);border-left:3px solid var(--sky);padding:10px 12px;margin-top:12px;border-radius:0 4px 4px 0">
+          <div style="font-size:9px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">PE Investor Lens</div>
+          <p style="font-size:11px;color:var(--dg);margin-bottom:0;line-height:1.5">A target running Solea AI across its routes has effectively removed the dispatcher as a key-man dependency — a direct multiple driver. In diligence, ask whether the office can handle double the inbound volume at zero incremental headcount. If the answer is yes, you're looking at a scalable operator. If the answer is no, price in the cost of building that infrastructure post-close.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY METRIC -->
+    <div class="slabel" style="margin-top:20px">Key Metric</div>
+    <h2>Revenue Per Crew Per Day (RPCD)</h2>
+    <hr class="rule">
+
+    <div class="metric-hero">
+      <div class="m-left">
+        <div class="m-unit">Target Benchmark</div>
+        <div class="m-num">$8K</div>
+        <div class="m-name">Revenue Per Crew Per Day</div>
+        <p class="m-desc">The operational heartbeat of a pest control business. If you don't track RPCD, you don't know if you're making money until it's too late.</p>
+        <div class="bench-section">
+          <div class="bench-label-row">Industry Benchmarks</div>
+          <div class="bench-row">
+            <div class="bench-lbl">Struggling operator</div>
+            <div class="bench-bg"><div class="bench-fill" style="width:30%;background:var(--mg)"></div></div>
+            <div class="bench-val">&lt;$4K</div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-lbl">Average operator</div>
+            <div class="bench-bg"><div class="bench-fill" style="width:52%;background:var(--lb)"></div></div>
+            <div class="bench-val">~$6K</div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-lbl">PE-ready operator</div>
+            <div class="bench-bg"><div class="bench-fill" style="width:72%;background:var(--sky)"></div></div>
+            <div class="bench-val">$8K+</div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-lbl">Top-quartile platform</div>
+            <div class="bench-bg"><div class="bench-fill" style="width:100%;background:#fff"></div></div>
+            <div class="bench-val">$12K+</div>
+          </div>
+        </div>
+      </div>
+      <div class="m-right">
+        <p><strong>What it measures:</strong> Total daily revenue divided by the number of active crews running routes that day. In pest control, a "crew" is typically one licensed technician operating a service vehicle. This single number captures scheduling efficiency, route density, missed-stop rate, and upsell conversion simultaneously — making it the fastest proxy for operational health before a full P&amp;L review.</p>
+        <p><strong>Why PE buyers care:</strong> RPCD is a pre-diligence filter. An operator running $8K+ RPCD across 5+ crews has solved three hard problems: route density, technician utilization, and recurring-plan retention. Operators below $5K consistently reveal hidden dysfunction — excessive drive time between stops, low recurring-to-one-time revenue ratios, and technician turnover that restarts route familiarity from zero.</p>
+        <p><strong>April 2026 relevance:</strong> Rollins' acquisition of Romex on April 2 set a new comp for top-40 operators in the Intermountain West — putting RPCD benchmarks under renewed scrutiny for sellers and buyers alike. Simultaneously, tariff-driven cost increases on imported active ingredients and PPE are compressing gross margins at the technician-route level, making per-crew revenue efficiency more critical to EBITDA protection than at any point in recent years. Operators tracking RPCD daily can catch margin erosion before it surfaces in quarterly financials.</p>
+        <p style="margin-bottom:0"><strong>Watch-out:</strong> High RPCD driven by one-time remediation work (termite fumigations, bed bug heat treatments) can mask a thin recurring base. Normalize for recurring vs. one-time revenue mix before comparing RPCD across operators or against a platform acquisition target.</p>
+      </div>
+    </div>
+
+    <!-- BOTTOM LINE -->
+    <div class="callout">
+      <h3>Below the Baseboard Bottom Line — April 2026</h3>
+      <p>April delivered a clear signal: the pest control consolidation cycle is entering its route-density phase. <strong>Rollins' acquisition of Romex</strong> on April 2 — a top-40 PCT operator with a four-state footprint — confirms that the majors are no longer waiting for premium platforms to come to market. They are acquiring regional scale-builders mid-growth and deploying them as geographic bridgeheads. The Cetane-advised Pest Rangers deal one week later reinforced that even division-level assets are clearing: sellers get liquidity, buyers get routes. The message for independent operators is unambiguous — if you have a defensible territory and a recurring-revenue base, you have strategic value right now, whether or not you're formally running a sale process.</p>
+      <p>The cost structure picture is more complicated. Tariffs on Chinese active ingredients — pyrethroids, neonicotinoids, fumigants — continue to compound with no domestic production relief on the horizon, just as spring peak season drives maximum chemical consumption. On top of that, the EPA's 2026 recertification wave is hitting Michigan, Minnesota, Tennessee, and North Carolina operators simultaneously, creating a spring staffing squeeze at the worst possible moment. <em>Platforms that have not audited their applicator certifications by now are carrying undisclosed compliance risk into diligence season.</em> The rule is active, the deadlines are real, and lapsed licenses on acquired technicians will surface as purchase price adjustments.</p>
+      <p>The operators entering May in the strongest position are doing three things: <strong>tracking RPCD daily to catch tariff-driven margin compression at the route level before it bleeds into Q2 EBITDA; running applicator certification audits ahead of state deadlines; and deploying AI dispatch infrastructure — specifically tools like Solea AI — so that peak-season call volume converts to booked revenue rather than missed-call attrition.</strong> Everyone else is reacting. Know your RPCD before a buyer's diligence team does.</p>
+      <p style="margin-bottom:0"><em>The window for strategic value in this market is not infinite. Peak season creates urgency; rising input costs create pressure; and the best acquirers are already placing their bets. Position accordingly.</em></p>
+    </div>
+
+    <div class="answer">
+      <div class="alabel">Riddle Answer</div>
+      <p><strong>Answer: Coverage.</strong> In pest control, coverage defines the treatment zone — the area a chemical application must reach to break the infestation cycle; too narrow and pests survive in untreated harborage, too wide and product is wasted with diminished efficacy. In private equity, coverage defines the investment thesis perimeter — how broad or narrow the platform's target market, geography, and service-line scope should be; too narrow and you miss growth, too wide and you dilute returns. Same word. Entirely different definitions of what it costs to miss.</p>
+    </div>
+
+  </div><!-- end p2 -->
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div>
+      <div class="ft">Below the Baseboard</div>
+      <div class="fs">Vol. 1 · Issue 2 · April 2026 &nbsp;·&nbsp; Covering April 2026 Activity<br>Intelligence for Pest Control Executives &amp; PE Investors</div>
+    </div>
+    <div class="fd">For informational purposes only. Not investment advice. Data sourced from Rollins Inc., Cetane Associates, Capstone Partners, Future Market Insights, NPMA, FieldRoutes/ServiceTitan State of the Pest Industry Report, EPA Pesticide Programs, BLS PPI, solea.ai, and Pest Management Professional magazine. Past performance does not guarantee future results.</div>
+  </div>
+
+</div><!-- end sheet -->
+
+</body>
+</html>
